@@ -199,14 +199,15 @@
                               <Component id="progressLabel" alignment="0" max="32767" attributes="0"/>
                               <Group type="102" attributes="0">
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="reportAllButton" min="-2" max="-2" attributes="0"/>
-                                      <Group type="102" attributes="0">
-                                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                              <Component id="digestCheckBox" max="32767" attributes="0"/>
-                                              <Component id="reportCheckBox" max="32767" attributes="0"/>
-                                              <Component id="extractCheckBox" max="32767" attributes="0"/>
-                                              <Component id="scanDirTextField" max="32767" attributes="0"/>
-                                              <Component id="reportBaseDirTextField" pref="250" max="32767" attributes="0"/>
+                                      <Component id="startProcessingButton" min="-2" max="-2" attributes="0"/>
+                                      <Group type="102" alignment="0" attributes="0">
+                                          <Group type="103" groupAlignment="1" max="-2" attributes="0">
+                                              <Component id="forceReportCheckBox" alignment="0" max="32767" attributes="0"/>
+                                              <Component id="digestCheckBox" alignment="0" max="32767" attributes="0"/>
+                                              <Component id="reportCheckBox" alignment="0" max="32767" attributes="0"/>
+                                              <Component id="extractCheckBox" alignment="0" max="32767" attributes="0"/>
+                                              <Component id="scanDirTextField" alignment="0" max="32767" attributes="0"/>
+                                              <Component id="reportBaseDirTextField" alignment="0" pref="250" max="32767" attributes="0"/>
                                               <Component id="studentIDFileTextField" alignment="0" pref="250" max="32767" attributes="0"/>
                                           </Group>
                                           <EmptySpace type="separate" max="-2" attributes="0"/>
@@ -251,7 +252,9 @@
                               <Component id="studentIDFileTextField" alignment="3" min="-2" max="-2" attributes="0"/>
                               <Component id="browseSIDFileButton" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace pref="37" max="32767" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
+                          <Component id="forceReportCheckBox" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
                           <Component id="digestCheckBox" min="-2" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
@@ -260,7 +263,7 @@
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace type="separate" max="-2" attributes="0"/>
-                                  <Component id="reportAllButton" min="-2" max="-2" attributes="0"/>
+                                  <Component id="startProcessingButton" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                                   <Component id="progressLabel" min="-2" pref="16" max="-2" attributes="0"/>
                               </Group>
@@ -312,12 +315,12 @@
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="browseReportDirButtonActionPerformed"/>
                   </Events>
                 </Component>
-                <Component class="javax.swing.JButton" name="reportAllButton">
+                <Component class="javax.swing.JButton" name="startProcessingButton">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Start Processing"/>
                   </Properties>
                   <Events>
-                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="reportAllButtonActionPerformed"/>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="startProcessingButtonActionPerformed"/>
                   </Events>
                 </Component>
                 <Component class="javax.swing.JLabel" name="jLabel3">
@@ -330,7 +333,6 @@
                 </Component>
                 <Component class="javax.swing.JCheckBox" name="extractCheckBox">
                   <Properties>
-                    <Property name="selected" type="boolean" value="true"/>
                     <Property name="text" type="java.lang.String" value="Extract"/>
                   </Properties>
                 </Component>
@@ -365,6 +367,11 @@
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="browseSIDFileButtonActionPerformed"/>
                   </Events>
+                </Component>
+                <Component class="javax.swing.JCheckBox" name="forceReportCheckBox">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Force Report Rebuild"/>
+                  </Properties>
                 </Component>
               </SubComponents>
             </Container>

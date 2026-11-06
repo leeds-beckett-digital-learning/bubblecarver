@@ -519,6 +519,30 @@ public class BatchProcessor implements Runnable
         if ( Files.exists( data ) )
         {
           System.out.println( "This is it! " + data.toString() );
+          
+          if ( !forcereport )
+          {
+            Path reppath = dir.resolve( pathResolver.REPORTFILENAME );
+            if ( Files.exists( reppath ) )
+            {
+              try
+              {
+                BasicFileAttributes dataatt = Files.readAttributes( data, BasicFileAttributes.class );
+                BasicFileAttributes repatt = Files.readAttributes( reppath, BasicFileAttributes.class );
+                if ( repatt.lastModifiedTime().compareTo( dataatt.lastModifiedTime() ) > 0 )
+                  // Not forcing report and Report exists and is newer than the data file
+                  // so skip this course
+                  return FileVisitResult.SKIP_SUBTREE;
+              }
+              catch ( IOException ex )
+              {
+                // Can't work out dates? Update anyway.
+                // Drop through...
+              }
+            }
+          }
+          // force report or report doesn't exist or report is out of date
+          // make a report...
           processor.accept( data );
         }
         // No need to 'visit' the contents now
@@ -602,89 +626,6 @@ public class BatchProcessor implements Runnable
     }
   }  
   
-  public class StudentArchiveDataSearcher implements BiPredicate<Path,BasicFileAttributes>
-  {
-    final HashSet<String> sidSet;
-    
-    public StudentArchiveDataSearcher( Path studentIDPath ) throws IOException
-    {
-      if ( studentIDPath == null )
-        sidSet = null;
-      else
-      {
-        String studentInput = IOUtils.toString( studentIDPath.toUri(), StandardCharsets.UTF_8 );
-        String[] parts = studentInput.split( "[^0-9]" );
-        sidSet = new HashSet<>();
-        for ( String sid : parts )
-        {
-          if ( sid.length() == 8 )
-            sidSet.add( sid );
-        }      
-      }
-    }
-    
-    @Override
-    public boolean test( Path t, BasicFileAttributes u )
-    {
-      if ( !u.isRegularFile() )
-        return false;
-      if ( !t.getFileName().toString().equals( "redacted_archive_data.xml") )
-        return false;
-      
-      // If student list was specified check this one.
-      if ( sidSet != null )
-      {
-        // parent directory name of redacted_archive_data.xml
-        String s = t.getName( t.getNameCount() - 4 ).toString();
-        if ( !sidSet.contains( s ) )
-          return false;
-      }
-      
-      if ( forcereport ) return true;
-      
-      Path reppath = t.getParent().resolve( "index.html" );
-      if ( !Files.exists( reppath ) ) return true;  // No output so process
-      try
-      {
-        BasicFileAttributes repatt = Files.readAttributes( reppath, BasicFileAttributes.class );
-        if ( repatt.lastModifiedTime().compareTo( u.lastModifiedTime() ) < 0 )
-          return true;
-      }
-      catch ( IOException ex )
-      {
-        // Can' work out dates? Update anyway.
-        return true;
-      }
-      
-      // Report is up to date so don't refresh.
-      return false;
-    }
-
-    public boolean testold( Path t, BasicFileAttributes u )
-    {
-      if ( !u.isRegularFile() )
-        return false;
-      if ( !t.getFileName().toString().equals( "data.xml") )
-        return false;
-      Path relpath = pathResolver.getBasePath().relativize( t );
-      if ( relpath.getNameCount() != 9 ) return false;
-      if ( !"bblarchives".equals( relpath.getName( 4 ).toString() ) )
-        return false;
-      if ( forcereport ) return true;
-      Path reppath = t.getParent().resolve( "report.html" );
-      if ( !Files.exists( reppath ) ) return true;
-      try
-      {
-        BasicFileAttributes repatt = Files.readAttributes( reppath, BasicFileAttributes.class );
-        if ( repatt.lastModifiedTime().compareTo( u.lastModifiedTime() ) < 0 )
-          return true;
-      }
-      catch ( IOException ex )
-      {
-      }
-      return false;
-    }
-  }  
   
   public StringBufferResult createStringBufferResult()
   {

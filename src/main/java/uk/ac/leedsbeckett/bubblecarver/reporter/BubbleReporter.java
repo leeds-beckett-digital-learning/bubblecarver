@@ -28,6 +28,7 @@ import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
+import uk.ac.leedsbeckett.bubblecarver.util.PathResolver;
 import uk.ac.leedsbeckett.bubblecarver.xsl.GeneralListHelper;
 
 /**
@@ -55,7 +56,7 @@ public class BubbleReporter
       builder = factory.newDocumentBuilder();
     }
     
-    Path report = t.getParent().resolve( "report.html" );
+    Path report = t.getParent().resolve( PathResolver.REPORTFILENAME );
     GeneralListHelper listHelper = new GeneralListHelper();
     
     // Same source document is used multiple times so good idea to load

@@ -136,7 +136,7 @@ public class BubbleCarverFrame
     jLabel2 = new javax.swing.JLabel();
     reportBaseDirTextField = new javax.swing.JTextField();
     browseReportDirButton = new javax.swing.JButton();
-    reportAllButton = new javax.swing.JButton();
+    startProcessingButton = new javax.swing.JButton();
     jLabel3 = new javax.swing.JLabel();
     progressLabel = new javax.swing.JLabel();
     extractCheckBox = new javax.swing.JCheckBox();
@@ -145,6 +145,7 @@ public class BubbleCarverFrame
     jLabel4 = new javax.swing.JLabel();
     studentIDFileTextField = new javax.swing.JTextField();
     browseSIDFileButton = new javax.swing.JButton();
+    forceReportCheckBox = new javax.swing.JCheckBox();
     jMenuBar1 = new javax.swing.JMenuBar();
     jMenu1 = new javax.swing.JMenu();
     openMenuItem = new javax.swing.JMenuItem();
@@ -205,17 +206,16 @@ public class BubbleCarverFrame
       }
     });
 
-    reportAllButton.setText("Start Processing");
-    reportAllButton.addActionListener(new java.awt.event.ActionListener() {
+    startProcessingButton.setText("Start Processing");
+    startProcessingButton.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent evt) {
-        reportAllButtonActionPerformed(evt);
+        startProcessingButtonActionPerformed(evt);
       }
     });
 
     jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
     jLabel3.setText("Progress:");
 
-    extractCheckBox.setSelected(true);
     extractCheckBox.setText("Extract");
 
     reportCheckBox.setText("Report");
@@ -239,6 +239,8 @@ public class BubbleCarverFrame
       }
     });
 
+    forceReportCheckBox.setText("Force Report Rebuild");
+
     javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
     jPanel1.setLayout(jPanel1Layout);
     jPanel1Layout.setHorizontalGroup(
@@ -255,15 +257,16 @@ public class BubbleCarverFrame
           .addComponent(progressLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
           .addGroup(jPanel1Layout.createSequentialGroup()
             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-              .addComponent(reportAllButton)
+              .addComponent(startProcessingButton)
               .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                  .addComponent(digestCheckBox, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                  .addComponent(reportCheckBox, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                  .addComponent(extractCheckBox, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                  .addComponent(scanDirTextField)
-                  .addComponent(reportBaseDirTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
-                  .addComponent(studentIDFileTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                  .addComponent(forceReportCheckBox, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                  .addComponent(digestCheckBox, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                  .addComponent(reportCheckBox, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                  .addComponent(extractCheckBox, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                  .addComponent(scanDirTextField, javax.swing.GroupLayout.Alignment.LEADING)
+                  .addComponent(reportBaseDirTextField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
+                  .addComponent(studentIDFileTextField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                   .addComponent(browseScanDirButton)
@@ -295,7 +298,9 @@ public class BubbleCarverFrame
           .addComponent(jLabel4)
           .addComponent(studentIDFileTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
           .addComponent(browseSIDFileButton))
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 37, Short.MAX_VALUE)
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        .addComponent(forceReportCheckBox)
+        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
         .addComponent(digestCheckBox)
         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
           .addGroup(jPanel1Layout.createSequentialGroup()
@@ -303,7 +308,7 @@ public class BubbleCarverFrame
             .addComponent(jLabel3))
           .addGroup(jPanel1Layout.createSequentialGroup()
             .addGap(18, 18, 18)
-            .addComponent(reportAllButton)
+            .addComponent(startProcessingButton)
             .addGap(12, 12, 12)
             .addComponent(progressLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)))
         .addGap(15, 15, 15))
@@ -457,8 +462,8 @@ public class BubbleCarverFrame
     
   }//GEN-LAST:event_openResourceMenuItemActionPerformed
 
-  private void reportAllButtonActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_reportAllButtonActionPerformed
-  {//GEN-HEADEREND:event_reportAllButtonActionPerformed
+  private void startProcessingButtonActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_startProcessingButtonActionPerformed
+  {//GEN-HEADEREND:event_startProcessingButtonActionPerformed
     if ( baseDir == null )
     {
       JOptionPane.showMessageDialog( rootPane, "Select an archive scan directory first." );
@@ -499,10 +504,11 @@ public class BubbleCarverFrame
       extractCheckBox.isSelected(),
       reportCheckBox.isSelected(),
       digestCheckBox.isSelected() );
+    batchProcessor.setForceReport( forceReportCheckBox.isSelected() );
     Thread t = new Thread( batchProcessor );
     t.start();
 
-  }//GEN-LAST:event_reportAllButtonActionPerformed
+  }//GEN-LAST:event_startProcessingButtonActionPerformed
 
   private void browseReportDirButtonActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_browseReportDirButtonActionPerformed
   {//GEN-HEADEREND:event_browseReportDirButtonActionPerformed
@@ -634,6 +640,7 @@ public class BubbleCarverFrame
   private javax.swing.JCheckBox digestCheckBox;
   private javax.swing.JMenuItem exitMenuItem;
   private javax.swing.JCheckBox extractCheckBox;
+  private javax.swing.JCheckBox forceReportCheckBox;
   private javax.swing.JTree gradebookTree;
   private javax.swing.JLabel jLabel1;
   private javax.swing.JLabel jLabel2;
@@ -656,10 +663,10 @@ public class BubbleCarverFrame
   private javax.swing.JMenuItem openResourceMenuItem;
   private javax.swing.JTabbedPane otherResourcesTabbedPane;
   private javax.swing.JLabel progressLabel;
-  private javax.swing.JButton reportAllButton;
   private javax.swing.JTextField reportBaseDirTextField;
   private javax.swing.JCheckBox reportCheckBox;
   private javax.swing.JTextField scanDirTextField;
+  private javax.swing.JButton startProcessingButton;
   private javax.swing.JTextField studentIDFileTextField;
   private javax.swing.JTree usersTree;
   // End of variables declaration//GEN-END:variables

@@ -24,6 +24,8 @@ import org.apache.commons.lang3.StringUtils;
  */
 public class PathResolver
 {
+  final static public String REPORTFILENAME = "report.html";
+  
   final Path outputBasePath;
   final Path coursesPath;
   final Path studentsPath;
