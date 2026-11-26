@@ -153,28 +153,28 @@
       </td>
       <td><xsl:value-of select="java:uk.ac.leedsbeckett.bubblecarver.xsl.StringProcessor.reformatScore( POINTSPOSSIBLE/@value )"/></td>
       <td>
-        <xsl:apply-templates select="OUTCOMES/OUTCOME" mode="points"/>        
+        <xsl:apply-templates select="OUTCOMES/OUTCOME[@bbcarv:sid = $sid]" mode="points"/>        
       </td>
       <td>
-        <xsl:apply-templates select="OUTCOMES/OUTCOME" mode="grade"/>        
+        <xsl:apply-templates select="OUTCOMES/OUTCOME[@bbcarv:sid = $sid]" mode="grade"/>        
       </td>
       <td>
         <xsl:if test="CALCULATIONTYPE/@value = 'NON_CALCULATED'">
           <xsl:choose>
-            <xsl:when test="count( OUTCOMES/OUTCOME/ATTEMPTS/ATTEMPT ) = 0">
+            <xsl:when test="count( OUTCOMES/OUTCOME[@bbcarv:sid = $sid]/ATTEMPTS/ATTEMPT ) = 0">
               <xsl:text>~</xsl:text>
             </xsl:when>
-            <xsl:when test="count( OUTCOMES/OUTCOME/ATTEMPTS/ATTEMPT ) = 1">
+            <xsl:when test="count( OUTCOMES/OUTCOME[@bbcarv:sid = $sid]/ATTEMPTS/ATTEMPT ) = 1">
               <xsl:text>1 Attempt</xsl:text>
             </xsl:when>
             <xsl:otherwise>
-              <xsl:value-of select="count( OUTCOMES/OUTCOME/ATTEMPTS/ATTEMPT )"/> Attempts
+              <xsl:value-of select="count( OUTCOMES/OUTCOME[@bbcarv:sid = $sid]/ATTEMPTS/ATTEMPT )"/> Attempts
             </xsl:otherwise>
           </xsl:choose>
         </xsl:if>
       </td>
       <td>
-        <xsl:if test="CALCULATIONTYPE/@value = 'NON_CALCULATED' and count( OUTCOMES/OUTCOME/ATTEMPTS/ATTEMPT ) &gt; 0">
+        <xsl:if test="CALCULATIONTYPE/@value = 'NON_CALCULATED' and count( OUTCOMES/OUTCOME[@bbcarv:sid = $sid]/ATTEMPTS/ATTEMPT ) &gt; 0">
 		  <!-- only add OUTCOMEDEFINITION to list of detailed reports if we link to it from here. -->
 		  <xsl:variable name="odid" 
 				 select="java:uk.ac.leedsbeckett.bubblecarver.xsl.GeneralListHelper.add( $list-helper-id, @id )"/>
@@ -202,16 +202,16 @@
     </p>
     <p>
       <strong>Points: </strong>
-      <xsl:apply-templates select="OUTCOMES/OUTCOME" mode="points"/>        
+      <xsl:apply-templates select="OUTCOMES/OUTCOME[@bbcarv:sid = $sid]" mode="points"/>        
     </p>
     <p>
       <strong>Grade: </strong>
-      <xsl:apply-templates select="OUTCOMES/OUTCOME" mode="grade"/>        
+      <xsl:apply-templates select="OUTCOMES/OUTCOME[@bbcarv:sid = $sid]" mode="grade"/>        
     </p>
     <div class="detail">
       <xsl:choose>
-        <xsl:when test="count( OUTCOMES/OUTCOME ) = 1">
-          <xsl:apply-templates select="OUTCOMES/OUTCOME"/>
+        <xsl:when test="count( OUTCOMES/OUTCOME[@bbcarv:sid = $sid] ) = 1">
+          <xsl:apply-templates select="OUTCOMES/OUTCOME[@bbcarv:sid = $sid]"/>
         </xsl:when>
         <xsl:otherwise>No outcome data for this item.</xsl:otherwise>
       </xsl:choose>
