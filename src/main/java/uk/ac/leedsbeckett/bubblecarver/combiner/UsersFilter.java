@@ -29,15 +29,22 @@ public class UsersFilter extends CombinerFilter
   
   FilterMatcherImpl[] matchers = 
   {
+    // Omit all descendent nodes of a node that has switched into OMIT mode
     new FilterMatcherImpl( Mode.OMIT,                      new ProcessOmitted() ),
+    
+    // Make record of ID
     new FilterMatcherImpl( "/USERS/USER/STUDENTID",        new ProcessStudentId() ),
     
+    // Filter out unwanted personal information at this early stage
+    // Note institution email is left in and only personal email removed.
+    new FilterMatcherImpl( "/USERS/USER/DATES/BIRTH",      new ProcessOmit() ),
     new FilterMatcherImpl( "/USERS/USER/ADDRESS",          new ProcessOmit() ),
     new FilterMatcherImpl( "/USERS/USER/PHONES",           new ProcessOmit() ),
     new FilterMatcherImpl( "/USERS/USER/EMAILADDRESS",     new ProcessOmit() ),
-    new FilterMatcherImpl( "/USERS/USER/WEBPAGE", new ProcessOmit() ),
-    new FilterMatcherImpl( "/USERS/USER/REGISTRY", new ProcessOmit() ),
+    new FilterMatcherImpl( "/USERS/USER/WEBPAGE",          new ProcessOmit() ),
+    new FilterMatcherImpl( "/USERS/USER/REGISTRY",         new ProcessOmit() ),
     
+    // Copy out any other node but filter children
     new FilterMatcherImpl(                                 new ProcessOther() )          
   };
 
