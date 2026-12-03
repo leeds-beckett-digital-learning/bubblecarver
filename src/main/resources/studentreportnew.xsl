@@ -175,14 +175,15 @@
       </td>
       <td>
         <xsl:if test="CALCULATIONTYPE/@value = 'NON_CALCULATED' and count( OUTCOMES/OUTCOME[@bbcarv:sid = $sid]/ATTEMPTS/ATTEMPT ) &gt; 0">
-		  <!-- only add OUTCOMEDEFINITION to list of detailed reports if we link to it from here. -->
-		  <xsl:variable name="odid" 
-				 select="java:uk.ac.leedsbeckett.bubblecarver.xsl.GeneralListHelper.add( $list-helper-id, @id )"/>
+          <!-- only add OUTCOMEDEFINITION to list of detailed reports if we link to it from here. -->
+          <!-- This call into Java class records this. -->
+          <xsl:variable name="odid" 
+                     select="java:uk.ac.leedsbeckett.bubblecarver.xsl.GeneralListHelper.add( $list-helper-id, @id )"/>
+          <!-- odid isn't evaluated if it isn't used so add comment with it. -->
+          <xsl:comment>OUTCOMEDEFINITION @id <xsl:value-of select="@id"/> <xsl:value-of select="$odid"/></xsl:comment>
           <xsl:variable name="href" select="concat( 'report', @id, '.html' )"/>
           <a href="{$href}" target="_blank" rel="noopener">Detail</a>
-		  <!-- odid isn't evaluated if it isn't used so add comment with it. -->
-		  <xsl:comment>OUTCOMEDEFINITION @id <xsl:value-of select="@id"/> <xsl:value-of select="$odid"/></xsl:comment>
-        </xsl:if>        
+        </xsl:if>
       </td>
     </tr>
   </xsl:template>

@@ -53,4 +53,9 @@ public class Names
   public final static QName BCARVARCHIVESOURCEATTRIBUTE = new QName( BCARVNAMESPACE, "archivesource" );
   public final static QName HANDLERATTRIBUTE = new QName( "handler" );
   public final static QName IMSURLATTRIBUTE = new QName( "imsurl" );
+  
+  // Should be student ID but there isn't. Distinct from mere no student ID.
+  // Nodes without SID pass redaction test, nodes with unknown SID fail.
+  // Without SID represented with null.
+  public final static String UNKNOWNSTUDENTID = "unknownstudentid";
 }

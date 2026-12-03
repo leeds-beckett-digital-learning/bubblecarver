@@ -27,6 +27,7 @@ import javax.xml.stream.XMLEventReader;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamWriter;
 import org.apache.commons.io.IOUtils;
+import org.apache.commons.lang3.StringUtils;
 import uk.ac.leedsbeckett.bubblecarver.combiner.Names;
 import uk.ac.leedsbeckett.bubblecarver.staxfilter.*;
 
@@ -86,6 +87,13 @@ public class SplitterFilter extends StaxFilter<BubbleSplitterContext,ReaderNodeC
 
   class ProcessArchive implements StartElementHandler
   {
+    /**
+     * Put the wanted student ID in the root element of the archive so it
+     * can easily be identified.
+     * 
+     * @throws XMLStreamException
+     * @throws IOException 
+     */
     @Override
     public void handleStartElement() throws XMLStreamException, IOException
     {
@@ -123,7 +131,7 @@ public class SplitterFilter extends StaxFilter<BubbleSplitterContext,ReaderNodeC
     {
       ReaderNodeContext node = getContext().getReaderNodeContext();
       String wantedsid = getContext().getFilterContext().studentId;
-      String sid = node.getAttributeValue( Names.BCARVSTUDENTIDATTRIBUTE );
+      String sid = getStudentID( node );
       String gid = node.getAttributeValue( Names.BCARVGROUPIDATTRIBUTE );
       String path = node.getAttributeValue( Names.PATHATTRIBUTE );
       
@@ -159,7 +167,7 @@ public class SplitterFilter extends StaxFilter<BubbleSplitterContext,ReaderNodeC
     {
       ReaderNodeContext node = getContext().getReaderNodeContext();
       String wantedsid = getContext().getFilterContext().studentId;
-      String sid = node.getAttributeValue( Names.BCARVSTUDENTIDATTRIBUTE );
+      String sid = getStudentID( node );
       String gid = node.getAttributeValue( Names.BCARVGROUPIDATTRIBUTE );
 
       if ( gid != null )
@@ -228,6 +236,22 @@ public class SplitterFilter extends StaxFilter<BubbleSplitterContext,ReaderNodeC
   public WriterNodeContext createWriterNode()
   {
     return new WriterNodeContext();
+  }
+  
+  /**
+   * Finds a student ID attribute value but if there is evidence
+   * that the node relates to a student in the module with an
+   * unknown student ID it returns a value that indicates that.
+   * 
+   * @param node
+   * @return 
+   */
+  String getStudentID( ReaderNodeContext node )
+  {
+    String sid = node.getAttributeValue( Names.BCARVSTUDENTIDATTRIBUTE );
+    if ( !StringUtils.isBlank( sid ) ) return sid;
+    String mid = node.getAttributeValue( Names.BCARVMEMBERIDATTRIBUTE );
+    return StringUtils.isBlank( mid ) ? null : Names.UNKNOWNSTUDENTID;
   }
   
   void storeStudentFile( Path source, Path target ) throws IOException
