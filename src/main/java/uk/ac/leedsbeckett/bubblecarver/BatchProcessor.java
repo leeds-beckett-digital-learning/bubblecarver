@@ -117,6 +117,7 @@ public class BatchProcessor implements Runnable
   private final boolean extract;
   private final boolean report;
   private final boolean digest;
+  private boolean forceextract = false;
   private boolean forcereport = false;
 
   Path telemetryPath;
@@ -153,9 +154,19 @@ public class BatchProcessor implements Runnable
     this.digest = digest;
   }
 
+  public boolean isForceExtract()
+  {
+    return forceextract;
+  }
+
   public boolean isForceReport()
   {
     return forcereport;
+  }
+
+  public void setForceExtract( boolean forceextract )
+  {
+    this.forceextract = forceextract;
   }
 
   public void setForceReport( boolean forcereport )
@@ -390,6 +401,7 @@ public class BatchProcessor implements Runnable
             throws ParserConfigurationException, IOException, TransformerException, XPathExpressionException, XMLStreamException, UpToDateException
     {      
       BubbleCombiner bc = new BubbleCombiner( session.root, pathResolver, session.zipper );
+      bc.setForceExtract( forceextract );
       bc.process();
 
       Path courseBasePath = bc.getCourseBasePath();

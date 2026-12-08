@@ -42,6 +42,7 @@ import uk.ac.leedsbeckett.bubblecarver.data.WantedFiles;
 import uk.ac.leedsbeckett.bubblecarver.exceptions.UpToDateException;
 import uk.ac.leedsbeckett.bubblecarver.stax.StaxFileCataloguer;
 import uk.ac.leedsbeckett.bubblecarver.staxfilter.*;
+import uk.ac.leedsbeckett.bubblecarver.util.FileUtilities;
 import uk.ac.leedsbeckett.bubblecarver.util.PathResolver;
 import uk.ac.leedsbeckett.bubblecarver.util.Utils;
 import uk.ac.leedsbeckett.bubblecarver.zip.ZipProcessor;
@@ -93,12 +94,19 @@ public class BubbleCombiner
   String courseId;
   String packageTime;
   String archiveDirectoryName;
+
+  private boolean forceExtract = false;
   
   public BubbleCombiner( Path archiveBasePath, PathResolver pathResolver, ZipProcessor zipper )
   {
     this.archiveBasePath = archiveBasePath;
     this.pathResolver = pathResolver;
     this.zipper = zipper;
+  }
+
+  public void setForceExtract( boolean forceExtract )
+  {
+    this.forceExtract = forceExtract;
   }
   
   public void process() throws IOException, XMLStreamException, UpToDateException
@@ -127,12 +135,15 @@ public class BubbleCombiner
 
     courseBasePath = pathResolver.getCourseBasePath( courseId, packageTime );
     Files.createDirectories( courseBasePath );
+    Files.createDirectories( pathResolver.getWorkspaceCoursePath() );
+    // In case already there and stuff left over...
+    FileUtilities.deleteAllFiles( pathResolver.getWorkspaceCoursePath() );
     
     Path completed = pathResolver.getCompletedFilePath( courseBasePath );
-    if ( Files.exists( completed ) )
+    if ( !forceExtract && Files.exists( completed ) )
       throw new UpToDateException( "Archive has already been extracted." );
     
-    context = new BubbleCombinerContext( archiveBasePath, courseBasePath );
+    context = new BubbleCombinerContext( archiveBasePath, pathResolver.getWorkspaceCoursePath() );
     try ( InputStream in = Files.newInputStream( context.inputPath );
           FileWriter fileWriter = new FileWriter( context.pass1aPath.toFile() );
             )
@@ -140,7 +151,7 @@ public class BubbleCombiner
       passOne( in, fileWriter, true );
     }      
     
-    generalMap.dump( courseBasePath.resolve( "generalmap1.txt" ) );    
+    generalMap.dump( pathResolver.getWorkspaceCoursePath().resolve( "generalmap1.txt" ) );    
 
     ArrayList<String> list = new ArrayList<>();
     for ( Path f : wantedFiles.getForCombiner() )
@@ -156,7 +167,7 @@ public class BubbleCombiner
       passOne( in, fileWriter, false );      
     }
 
-    generalMap.dump( courseBasePath.resolve( "generalmap2.txt" ) );    
+    generalMap.dump( pathResolver.getWorkspaceCoursePath().resolve( "generalmap2.txt" ) );    
     
     try ( InputStream in = Files.newInputStream( context.pass1bPath );
           FileWriter fileWriter = new FileWriter( context.outputPath.toFile() );
@@ -164,6 +175,10 @@ public class BubbleCombiner
     {
       passTwo( in, fileWriter );
     }
+    
+    // This is so files that were rebuilt and haven't changed keep the same
+    // modified timestamp so it is easier to work out what did change.
+    FileUtilities.overwriteFilesIfDifferent( pathResolver.getWorkspaceCoursePath(), courseBasePath );
   }
   
   public void passOne( InputStream in, FileWriter fileWriter, boolean dummyRun ) throws XMLStreamException, IOException

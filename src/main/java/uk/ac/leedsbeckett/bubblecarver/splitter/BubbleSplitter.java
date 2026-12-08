@@ -34,6 +34,7 @@ import uk.ac.leedsbeckett.bubblecarver.staxfilter.FullFilterContext;
 import uk.ac.leedsbeckett.bubblecarver.staxfilter.ReaderNodeContext;
 import uk.ac.leedsbeckett.bubblecarver.staxfilter.StaxFilterConfiguration;
 import uk.ac.leedsbeckett.bubblecarver.staxfilter.WriterNodeContext;
+import uk.ac.leedsbeckett.bubblecarver.util.FileUtilities;
 import uk.ac.leedsbeckett.bubblecarver.util.PathResolver;
 
 /**
@@ -79,13 +80,18 @@ public class BubbleSplitter
       //Path studentPath = this.studentBasePath.resolve( sid );
       Path studentPath = this.pathResolver.getStudentPath( sid, "blackboard", courseFolderName );
       Files.createDirectories( studentPath );
-      Path sPath = studentPath.resolve( "redacted_archive_data.xml" );
+      Path tmpPath = studentPath.resolve( "redacted_archive_data_temporary.xml" );
+      Path redactedPath = studentPath.resolve( "redacted_archive_data.xml" );
       try ( InputStream in = Files.newInputStream( sourcePath );
-            FileWriter fileWriter = new FileWriter( sPath.toFile() );
+            FileWriter fileWriter = new FileWriter( tmpPath.toFile() );
               )
       {
         processOneStudent( sid, in, fileWriter, studentPath );
       }
+      // This ensures that if we are overwriting an identical file
+      // it will keep its timestamp and that will help avoid extra
+      // work for git looking for changed files.
+      FileUtilities.overwriteFileIfDifferent( tmpPath, redactedPath );
     }
   }
   

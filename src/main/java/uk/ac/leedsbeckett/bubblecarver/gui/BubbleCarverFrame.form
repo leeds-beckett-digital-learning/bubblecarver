@@ -205,10 +205,14 @@
                                               <Component id="forceReportCheckBox" alignment="0" max="32767" attributes="0"/>
                                               <Component id="digestCheckBox" alignment="0" max="32767" attributes="0"/>
                                               <Component id="reportCheckBox" alignment="0" max="32767" attributes="0"/>
-                                              <Component id="extractCheckBox" alignment="0" max="32767" attributes="0"/>
                                               <Component id="scanDirTextField" alignment="0" max="32767" attributes="0"/>
                                               <Component id="reportBaseDirTextField" alignment="0" pref="250" max="32767" attributes="0"/>
                                               <Component id="studentIDFileTextField" alignment="0" pref="250" max="32767" attributes="0"/>
+                                              <Group type="102" alignment="0" attributes="0">
+                                                  <Component id="extractCheckBox" min="-2" pref="111" max="-2" attributes="0"/>
+                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
+                                                  <Component id="forceExtractCheckBox" max="32767" attributes="0"/>
+                                              </Group>
                                           </Group>
                                           <EmptySpace type="separate" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
@@ -243,8 +247,11 @@
                               </Group>
                           </Group>
                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                          <Component id="extractCheckBox" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="3" attributes="0">
+                              <Component id="extractCheckBox" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="forceExtractCheckBox" alignment="3" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                          <EmptySpace min="-2" pref="38" max="-2" attributes="0"/>
                           <Component id="reportCheckBox" min="-2" max="-2" attributes="0"/>
                           <EmptySpace min="-2" pref="7" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
@@ -371,6 +378,11 @@
                 <Component class="javax.swing.JCheckBox" name="forceReportCheckBox">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Force Report Rebuild"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JCheckBox" name="forceExtractCheckBox">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Force Rebuild"/>
                   </Properties>
                 </Component>
               </SubComponents>

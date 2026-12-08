@@ -57,13 +57,20 @@ public class StaxFileCataloguer
     writer.writeStartElement( Names.CATALOGUENAMESPACE, "catalogue" );
     if ( !fragment )
       writer.writeNamespace( "cat", Names.CATALOGUENAMESPACE );
+    
+    
     // This may be useful because it will include the location of
     // the zip archive if (as expected) that is the source of
     // the (java) file system.
-    writer.writeAttribute( "uri", base.toUri().toString() );
+    
+    // Removing because it confuses version control when the XML
+    // is different every time due to random zip working space.
+    // writer.writeAttribute( "uri", base.toUri().toString() );
+    
     // Will be '/' if reading a zip file but could be
     // longer path if reading an unpacked zip file in a directory
-    writer.writeAttribute( "base", base.toString() );
+    // Also removed this attribute.
+    // writer.writeAttribute( "base", base.toString() );
     
     PathProcessor pp = new PathProcessor();
     Stream<Path> streamSearch = Files.find( base, Integer.MAX_VALUE, (path,atts) -> atts.isRegularFile() );

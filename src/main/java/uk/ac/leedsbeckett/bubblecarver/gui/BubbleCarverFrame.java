@@ -146,6 +146,7 @@ public class BubbleCarverFrame
     studentIDFileTextField = new javax.swing.JTextField();
     browseSIDFileButton = new javax.swing.JButton();
     forceReportCheckBox = new javax.swing.JCheckBox();
+    forceExtractCheckBox = new javax.swing.JCheckBox();
     jMenuBar1 = new javax.swing.JMenuBar();
     jMenu1 = new javax.swing.JMenu();
     openMenuItem = new javax.swing.JMenuItem();
@@ -241,6 +242,8 @@ public class BubbleCarverFrame
 
     forceReportCheckBox.setText("Force Report Rebuild");
 
+    forceExtractCheckBox.setText("Force Rebuild");
+
     javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
     jPanel1.setLayout(jPanel1Layout);
     jPanel1Layout.setHorizontalGroup(
@@ -263,10 +266,13 @@ public class BubbleCarverFrame
                   .addComponent(forceReportCheckBox, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                   .addComponent(digestCheckBox, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                   .addComponent(reportCheckBox, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                  .addComponent(extractCheckBox, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                   .addComponent(scanDirTextField, javax.swing.GroupLayout.Alignment.LEADING)
                   .addComponent(reportBaseDirTextField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
-                  .addComponent(studentIDFileTextField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE))
+                  .addComponent(studentIDFileTextField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
+                  .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                    .addComponent(extractCheckBox, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(18, 18, 18)
+                    .addComponent(forceExtractCheckBox, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                   .addComponent(browseScanDirButton)
@@ -290,8 +296,10 @@ public class BubbleCarverFrame
             .addComponent(reportBaseDirTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
             .addComponent(browseReportDirButton)))
         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-        .addComponent(extractCheckBox)
-        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+          .addComponent(extractCheckBox)
+          .addComponent(forceExtractCheckBox))
+        .addGap(38, 38, 38)
         .addComponent(reportCheckBox)
         .addGap(7, 7, 7)
         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -505,6 +513,7 @@ public class BubbleCarverFrame
       reportCheckBox.isSelected(),
       digestCheckBox.isSelected() );
     batchProcessor.setForceReport( forceReportCheckBox.isSelected() );
+    batchProcessor.setForceExtract( forceExtractCheckBox.isSelected() );
     Thread t = new Thread( batchProcessor );
     t.start();
 
@@ -640,6 +649,7 @@ public class BubbleCarverFrame
   private javax.swing.JCheckBox digestCheckBox;
   private javax.swing.JMenuItem exitMenuItem;
   private javax.swing.JCheckBox extractCheckBox;
+  private javax.swing.JCheckBox forceExtractCheckBox;
   private javax.swing.JCheckBox forceReportCheckBox;
   private javax.swing.JTree gradebookTree;
   private javax.swing.JLabel jLabel1;

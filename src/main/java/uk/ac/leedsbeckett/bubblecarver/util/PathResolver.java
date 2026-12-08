@@ -25,11 +25,17 @@ import org.apache.commons.lang3.StringUtils;
 public class PathResolver
 {
   final static public String REPORTFILENAME = "report.html";
+  final static public String REPORTTEMPFILENAME = "report_temporary.html";
+  
+  final static public String REPORTOUTDEFPREFIX = "report";
+  final static public String REPORTOUTDEFSUFFIX = ".html";
+  final static public String REPORTTEMPOUTDEFSUFFIX = "_temporary.html";
   
   final Path outputBasePath;
   final Path coursesPath;
   final Path studentsPath;
   final Path workspacePath;
+  final Path workspaceCoursePath;
   final Path zipPath;
 
   public PathResolver(Path outputBasePath)
@@ -38,6 +44,7 @@ public class PathResolver
     coursesPath = this.outputBasePath.resolve( "courses" );
     studentsPath = this.outputBasePath.resolve( "students" );
     workspacePath = this.outputBasePath.resolve( "workspace" ).resolve( "blackboard" );
+    workspaceCoursePath = workspacePath.resolve( "course" );
     zipPath = workspacePath.resolve( "ziptemp" );
   }
 
@@ -46,9 +53,18 @@ public class PathResolver
     return outputBasePath;
   }
   
+  public Path getWorkspaceCoursePath()
+  {
+    return workspaceCoursePath;
+  }
+
   public Path getCourseBasePath( String courseId, String packageTime )
   {
-    return coursesPath.resolve( courseId + "__" + packageTime );
+    // directory name length depends on first character
+    char initial = courseId.charAt( 0 );
+    int len = ( initial >= '0' && initial <= '9' ) ? 2 : 1;
+    String foldername = courseId.substring( 0, len );
+    return coursesPath.resolve( foldername ).resolve( courseId + "__" + packageTime );
   }
 
   public Path getCompletedFilePath( Path courseBasePath )
